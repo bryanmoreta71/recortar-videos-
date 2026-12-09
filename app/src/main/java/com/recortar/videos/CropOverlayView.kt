@@ -48,10 +48,10 @@ class CropOverlayView @JvmOverloads constructor(
     fun setVideoSize(w: Int, h: Int) {
         videoW = w; videoH = h
         computeContent()
-        setRatio(ratio)
+        applyRatio(ratio)
     }
 
-    fun setRatio(r: Float?) {
+    fun applyRatio(r: Float?) {
         ratio = r
         val w = videoW.toFloat(); val h = videoH.toFloat()
         when {

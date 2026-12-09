@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
         ratios.forEachIndexed { i, (name, r) ->
             val chip = Chip(this).apply {
                 text = name; isCheckable = true; isCheckedIconVisible = false; id = View.generateViewId()
-                setOnClickListener { overlay.setRatio(r) }
+                setOnClickListener { overlay.applyRatio(r) }
             }
             group.addView(chip)
             if (i == 0) chip.isChecked = true
@@ -150,7 +150,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.controls).visibility = View.VISIBLE
         val chips = findViewById<ChipGroup>(R.id.ratios)
         (chips.getChildAt(0) as Chip).isChecked = true
-        overlay.setRatio(null)
+        overlay.applyRatio(null)
 
         val secs = durationMs / 1000f
         range.values = listOf(0f, 0f)   // evita valores fuera de rango al cambiar de video

@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
         ratios.forEachIndexed { i, (name, r) ->
             val chip = Chip(this).apply {
                 text = name; isCheckable = true; isCheckedIconVisible = false; id = View.generateViewId()
-                setOnClickListener { overlay.applyRatio(r) }
+                setOnClickListener { this@MainActivity.overlay.applyRatio(r) }
             }
             group.addView(chip)
             if (i == 0) chip.isChecked = true
